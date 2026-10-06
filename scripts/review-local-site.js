@@ -292,6 +292,8 @@ for (const { id, url, label, icon } of storeLinks) {
   assert(Boolean(link), `index.html must include enabled ${id} link`);
   if (!link) continue;
   assert(htmlAttribute(link[1], 'href') === url, `${id} must target the correct official app listing`);
+  assert(htmlAttribute(link[1], 'target') === '_blank', `${id} must open the store in a new browsing context`);
+  assert((htmlAttribute(link[1], 'rel') || '').split(/\s+/).includes('noopener'), `${id} must isolate the new page from its opener`);
   assert(!/\b(?:disabled|aria-disabled)\b/i.test(link[1]), `${id} must not be disabled`);
   assert(label.test(link[2]) && /<small\b[^>]*>/.test(link[2]) && /<strong\b[^>]*>/.test(link[2]), `${id} must use live two-line download text`);
   assert(!/Coming soon/i.test(link[2]), `${id} must not claim Coming soon`);
