@@ -35,11 +35,11 @@ where the host supports it, and the generated service worker for freshness.
 3. Confirm `https://well-control.eaxmarketplace.com/sitemap.xml` loads; submit it to Google Search Console and Bing Webmaster Tools.
 4. If the domain already has a root `/robots.txt`, merge this package's sitemap declaration into it.
 5. Test `matt@eaxmarketplace.com` links on desktop and mobile.
-6. Replace the two “Coming soon” store controls with live Apple and Google URLs when available.
+6. Confirm the App Store and Google Play download links identify Well Control. The browser or operating system may open the native store instead of a webpage.
 7. Confirm the published homepage displays all five modules and nine quiz choices.
 8. Purge the CDN cache after deployment.
 9. In Google Search Console, inspect `https://well-control.eaxmarketplace.com` and request indexing after the first deployment.
-10. Add the live Apple App Store and Google Play listing URLs to the homepage and structured data as soon as the app is published.
+10. Keep the homepage store destinations aligned with App Store app ID `6815575289` and Google Play package `tech.peakwalk.apps.wcq`. Review structured data separately when updating wider release metadata.
 11. Link to this page from the main EAX Marketplace website using descriptive wording such as “Well Control app for IWCF Level 3 and Level 4 practice”.
 12. Monitor Search Console impressions and queries monthly. Improve genuinely useful content around the queries receiving impressions; do not repeat keywords unnaturally.
 13. In Google Analytics, confirm real-time page views appear under measurement ID `G-9LXN46ZM80` and use the hostname `well-control.eaxmarketplace.com`.
@@ -50,3 +50,9 @@ where the host supports it, and the generated service worker for freshness.
 
 - Support and marketing: `https://well-control.eaxmarketplace.com`
 - Privacy: `https://well-control.eaxmarketplace.com/privacy-policy.html`
+
+## Download button icons and layout
+
+The homepage uses the user-approved custom light icon/text template: proportional Apple, colored Play and download-arrow SVGs in equal icon slots, with live two-line labels and equal complete button dimensions. Keep the shared responsive grid, font sizes, padding, radius and focus styling across all three actions. The existing official badge files are historical source assets; they are not rendered inside the current buttons. The explicit current design supersedes earlier complete-badge guidance; no official-badge compliance is claimed.
+
+The Apple icon reuses the logo paths from the local original badge. The Play icon is a colored vector triangle and APK uses a stroked arrow. Local icons are packaged through the existing content-hash and service-worker pipeline. Verify their loading, live accessible labels and keyboard focus at desktop/mobile/narrow widths. The existing .parcelrc rule preserves historical full-badge SVG handling. New simple icon SVGs use normal optimization; package checks verify the complete SVG root and browser checks verify image decoding.

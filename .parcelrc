@@ -1,0 +1,12 @@
+{
+  "extends": "@parcel/config-default",
+  "transformers": {
+    "**/app-store-badge.svg": ["@parcel/transformer-raw"]
+  },
+  "packagers": {
+    "**/app-store-badge.*.svg": "@parcel/packager-raw"
+  },
+  "optimizers": {
+    "**/app-store-badge.*.svg": []
+  }
+}

@@ -281,6 +281,33 @@ assert(headers.includes('/service-worker.js'), '_headers must target service-wor
 assert(headers.includes('no-cache, must-revalidate'), '_headers must require shell revalidation');
 
 const indexHtml = read('index.html');
+const storeLinks = [
+  { id: 'app-store-download', url: 'https://apps.apple.com/app/id6815575289', label: /Download on the[\s\S]*App Store/, icon: 'apple-store-icon' },
+  { id: 'google-play-download', url: 'https://play.google.com/store/apps/details?id=tech.peakwalk.apps.wcq', label: /Get it on[\s\S]*Google Play/, icon: 'google-play-icon' },
+];
+for (const { id, url, label, icon } of storeLinks) {
+  const link = indexHtml.match(
+    new RegExp(`<a\\b(?=[^>]*\\bid=(?:"${id}"|'${id}'|${id})(?:\\s|>))([^>]*)>([\\s\\S]*?)<\\/a>`, 'i'),
+  );
+  assert(Boolean(link), `index.html must include enabled ${id} link`);
+  if (!link) continue;
+  assert(htmlAttribute(link[1], 'href') === url, `${id} must target the correct official app listing`);
+  assert(!/\b(?:disabled|aria-disabled)\b/i.test(link[1]), `${id} must not be disabled`);
+  assert(label.test(link[2]) && /<small\b[^>]*>/.test(link[2]) && /<strong\b[^>]*>/.test(link[2]), `${id} must use live two-line download text`);
+  assert(!/Coming soon/i.test(link[2]), `${id} must not claim Coming soon`);
+  const image = link[2].match(/<img\b([^>]*)>/i);
+  const slot = link[2].match(/<span\b([^>]*)>/i);
+  assert(image && htmlAttribute(image[1], 'alt') === '' && slot && htmlAttribute(slot[1], 'aria-hidden') === 'true', `${id} icon must be decorative beside accessible text`);
+  if (image) {
+    const iconSrc = htmlAttribute(image[1], 'src');
+    assert(new RegExp(`^assets/build/${icon}\\.[a-f0-9]{8,}\\.svg$`).test(iconSrc), `${id} must reference its local hashed icon`);
+    assert(fs.existsSync(path.join(publicDir, iconSrc)), `${id} icon must exist in the package`);
+    if (fs.existsSync(path.join(publicDir, iconSrc))) {
+      const svg = fs.readFileSync(path.join(publicDir, iconSrc), 'utf8');
+      assert(/^<svg\b[\s\S]*<\/svg>\s*$/.test(svg) && svg.includes('http://www.w3.org/2000/svg'), `${id} packaged icon must have a complete SVG root`);
+    }
+  }
+}
 const visibleLogoExpectations = new Map([
   ['index.html', 3],
   ['privacy-policy.html', 1],
