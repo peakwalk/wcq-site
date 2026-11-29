@@ -3,6 +3,16 @@
   const isLocalHost = localHosts.has(window.location.hostname);
   const cachePrefix = 'well-control-site-';
 
+  const apkDownload = document.getElementById('android-direct-download');
+  if (apkDownload && window.location.origin === 'https://well-control.eaxmarketplace.com') {
+    const url = new URL(apkDownload.href);
+    url.searchParams.set('apk_analytics', 'website');
+    apkDownload.href = url.href;
+    apkDownload.addEventListener('click', () => {
+      window.gtag?.('event', 'apk_download_clicked');
+    });
+  }
+
   async function clearLocalServiceWorkers() {
     if (!('serviceWorker' in navigator)) {
       return;

@@ -42,7 +42,7 @@ where the host supports it, and the generated service worker for freshness.
 10. Keep the homepage store destinations aligned with App Store app ID `6815575289` and Google Play package `tech.peakwalk.apps.wcq`. Review structured data separately when updating wider release metadata.
 11. Link to this page from the main EAX Marketplace website using descriptive wording such as “Well Control app for IWCF Level 3 and Level 4 practice”.
 12. Monitor Search Console impressions and queries monthly. Improve genuinely useful content around the queries receiving impressions; do not repeat keywords unnaturally.
-13. In Google Analytics, confirm real-time page views appear under measurement ID `G-9LXN46ZM80` and use the hostname `well-control.eaxmarketplace.com`.
+13. In Google Analytics, confirm real-time page views appear under measurement ID `G-86RHBHDYNY` and use the hostname `well-control.eaxmarketplace.com`.
 
 `_headers` is for compatible static hosts. `.htaccess` supplies core equivalents for Apache. Apply matching rules in Nginx, Cloudflare or another host where required.
 
